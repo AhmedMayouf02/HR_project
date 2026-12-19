@@ -20,8 +20,6 @@ class PositionFactory extends Factory
             'department_id' => Department::factory(),
             'title' => fake()->jobTitle(),
             'description' => fake()->sentence(),
-            'min_salary' => 5000,
-            'max_salary' => 15000,
         ];
     }
 }

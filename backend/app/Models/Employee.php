@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 #[Fillable([
     'user_id', 'employee_number', 'first_name', 'last_name', 'email', 'phone',
     'national_id', 'gender', 'date_of_birth', 'department_id', 'position_id',
-    'manager_id', 'hire_date', 'employment_type', 'status', 'basic_salary', 'address',
+    'manager_id', 'hire_date', 'employment_type', 'status', 'address',
 ])]
 class Employee extends Model
 {
@@ -38,7 +38,6 @@ class Employee extends Model
             'status' => EmploymentStatus::class,
             'date_of_birth' => 'date',
             'hire_date' => 'date',
-            'basic_salary' => 'decimal:2',
         ];
     }
 
@@ -80,11 +79,6 @@ class Employee extends Model
     public function leaveRequests(): HasMany
     {
         return $this->hasMany(LeaveRequest::class);
-    }
-
-    public function payrolls(): HasMany
-    {
-        return $this->hasMany(Payroll::class);
     }
 
     public function documents(): HasMany

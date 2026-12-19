@@ -9,19 +9,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['department_id', 'title', 'description', 'min_salary', 'max_salary'])]
+#[Fillable(['department_id', 'title', 'description'])]
 class Position extends Model
 {
     /** @use HasFactory<PositionFactory> */
     use HasFactory;
-
-    protected function casts(): array
-    {
-        return [
-            'min_salary' => 'decimal:2',
-            'max_salary' => 'decimal:2',
-        ];
-    }
 
     public function department(): BelongsTo
     {

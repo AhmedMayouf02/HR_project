@@ -2,16 +2,11 @@
 
 namespace App\Http\Requests\LeaveType;
 
+use App\Http\Requests\ApiRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Foundation\Http\FormRequest;
 
-class StoreLeaveTypeRequest extends FormRequest
+class StoreLeaveTypeRequest extends ApiRequest
 {
-    public function authorize(): bool
-    {
-        return true;
-    }
-
     /**
      * @return array<string, ValidationRule|array<mixed>|string>
      */

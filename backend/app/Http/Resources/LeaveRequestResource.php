@@ -4,10 +4,9 @@ namespace App\Http\Resources;
 
 use App\Models\LeaveRequest;
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\JsonResource;
 
 /** @mixin LeaveRequest */
-class LeaveRequestResource extends JsonResource
+class LeaveRequestResource extends ApiResource
 {
     /**
      * @return array<string, mixed>

@@ -41,7 +41,6 @@ class EmployeeTest extends TestCase
             'email' => 'ahmed@example.com',
             'department_id' => $department->id,
             'hire_date' => '2026-01-01',
-            'basic_salary' => 12000,
         ])->assertCreated()
             ->assertJsonPath('data.full_name', 'Ahmed Ali')
             ->assertJsonPath('data.status', 'active')
@@ -58,7 +57,6 @@ class EmployeeTest extends TestCase
             'last_name' => 'Y',
             'email' => $existing->email,
             'hire_date' => '2026-01-01',
-            'basic_salary' => 1000,
         ])->assertUnprocessable()->assertJsonValidationErrors('email');
     }
 

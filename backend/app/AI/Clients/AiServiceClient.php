@@ -13,7 +13,7 @@ class AiServiceClient
 {
     public function healthy(): bool
     {
-        return rescue(fn () => $this->request()->get('/health')->successful(), false, report: false);
+        return rescue(fn () => $this->request()->timeout(2)->get('/health')->successful(), false, report: false);
     }
 
     /**

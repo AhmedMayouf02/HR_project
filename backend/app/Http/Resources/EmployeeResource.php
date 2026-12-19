@@ -4,10 +4,9 @@ namespace App\Http\Resources;
 
 use App\Models\Employee;
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\JsonResource;
 
 /** @mixin Employee */
-class EmployeeResource extends JsonResource
+class EmployeeResource extends ApiResource
 {
     /**
      * @return array<string, mixed>
@@ -28,7 +27,6 @@ class EmployeeResource extends JsonResource
             'hire_date' => $this->hire_date?->toDateString(),
             'employment_type' => $this->employment_type?->value,
             'status' => $this->status?->value,
-            'basic_salary' => $this->basic_salary,
             'address' => $this->address,
             'user_id' => $this->user_id,
             'department_id' => $this->department_id,

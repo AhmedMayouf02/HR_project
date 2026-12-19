@@ -9,7 +9,28 @@ HR_Proj/
 └── frontend/       ← واجهة المستخدم (لم يُحدَّد الـ framework بعد)
 ```
 
-## التشغيل السريع
+## التشغيل السريع (Docker)
+
+يشغّل MySQL 8.4 والـ API والـ ai-service بأمر واحد:
+
+```bash
+docker compose up --build
+docker compose exec app php artisan db:seed
+```
+
+| الخدمة | العنوان |
+|---|---|
+| الـ API | http://localhost:8000/api/v1/health |
+| ai-service | http://localhost:8001/health |
+| MySQL | `localhost:3306` (قاعدة `hr`، مستخدم `hr`، كلمة مرور `secret`، للتطوير فقط) |
+
+أول تشغيل يجهّز كل شيء تلقائياً: `composer install` و`.env` ومفتاح التطبيق والـ migrations.
+
+حساب تجريبي: `admin@hr.test` / `password` (دوره `head_of_hr`)
+
+### بدون Docker
+
+تحتاج PHP 8.3+ وMySQL شغّال (أو `docker compose up mysql` لتشغيل MySQL وحده):
 
 ```bash
 cd backend
@@ -20,9 +41,20 @@ php artisan migrate --seed
 php artisan serve
 ```
 
-حساب تجريبي: `admin@hr.test` / `password`
+### الأدوار والصلاحيات
 
-الاختبارات:
+مصفوفة الصلاحيات في `backend/config/access.php` (مسودة حتى تُعتمد في المهمة D6). بعد تعديلها:
+
+```bash
+php artisan db:seed --class=RolesAndPermissionsSeeder
+```
+
+### شكل الأخطاء في الـ API
+
+كل خطأ يرجع JSON برسالة عربية: `{"message": "..."}`، وأخطاء التحقق تضيف `errors` لكل حقل.
+الرسائل في `backend/lang/ar/`.
+
+الاختبارات (تستخدم SQLite في الذاكرة، ولا تلمس قاعدة MySQL):
 
 ```bash
 cd backend && php artisan test
@@ -38,7 +70,6 @@ cd backend && php artisan test
 | الحضور والانصراف | `attendances` | `/api/v1/attendances` |
 | أنواع الإجازات | `leave_types` | `/api/v1/leave-types` |
 | طلبات الإجازة (+ موافقة/رفض) | `leave_requests` | `/api/v1/leave-requests` |
-| الرواتب | `payrolls` | `/api/v1/payrolls` |
 | مستندات الموظف | `employee_documents` | `/api/v1/employees/{id}/documents` |
 | المصادقة | `personal_access_tokens` | `/api/v1/auth/login`, `/auth/me`, `/auth/logout` |
 
@@ -55,7 +86,6 @@ backend/
 │   │   ├── Gender.php
 │   │   ├── AttendanceStatus.php    # present, absent, late, on_leave, remote
 │   │   ├── LeaveRequestStatus.php  # pending, approved, rejected, cancelled
-│   │   ├── PayrollStatus.php       # draft, approved, paid
 │   │   └── DocumentType.php
 │   │
 │   ├── Http/
@@ -67,7 +97,6 @@ backend/
 │   │   │   ├── AttendanceController.php
 │   │   │   ├── LeaveTypeController.php
 │   │   │   ├── LeaveRequestController.php
-│   │   │   ├── PayrollController.php
 │   │   │   └── EmployeeDocumentController.php
 │   │   │
 │   │   ├── Requests/               # التحقق من المدخلات (Validation) — مجلد لكل وحدة
@@ -88,12 +117,10 @@ backend/
 │   │   ├── Attendance.php
 │   │   ├── LeaveType.php
 │   │   ├── LeaveRequest.php
-│   │   ├── Payroll.php
 │   │   └── EmployeeDocument.php
 │   │
 │   ├── Services/                   # منطق العمل (Business logic)
-│   │   ├── LeaveRequestService.php # حساب أيام العمل، الموافقة/الرفض
-│   │   └── PayrollService.php      # حساب صافي الراتب، تاريخ الدفع
+│   │   └── LeaveRequestService.php # حساب أيام العمل، الموافقة/الرفض
 │   │
 │   └── AI/                         # ميزات الذكاء الاصطناعي (انظر app/AI/README.md)
 │       ├── Clients/                # AiServiceClient (خدمة Python) + عميل الـ LLM API لاحقاً
@@ -124,7 +151,7 @@ backend/
 | النوع | المكان | أمثلة |
 |---|---|---|
 | استدعاء AI API خارجي | `backend/app/AI/` | تلخيص، كتابة وصف وظيفي، فرز السير الذاتية، مساعد أسئلة الموظفين |
-| نماذج خاصة (تدريب + استضافة) | `ai-service/` | توقّع ترك الموظفين، نطاقات الرواتب |
+| نماذج خاصة (تدريب + استضافة) | `ai-service/` | كشف الحالات الشاذة في الحضور |
 
 الـ frontend يكلّم Laravel فقط؛ Laravel هو اللي يكلّم `ai-service` (بالهيدر `X-Service-Token`).
 التفاصيل في `ai-service/README.md` و `backend/app/AI/README.md`.
@@ -135,7 +162,7 @@ backend/
 Department 1─* Position
 Department 1─* Employee *─1 Position
 Employee   1─* Employee            (manager_id → المدير المباشر)
-Employee   1─* Attendance | LeaveRequest | Payroll | EmployeeDocument
+Employee   1─* Attendance | LeaveRequest | EmployeeDocument
 User       1─1 Employee            (حساب الدخول)
 LeaveType  1─* LeaveRequest
 ```

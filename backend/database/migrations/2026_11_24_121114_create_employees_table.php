@@ -25,7 +25,6 @@ return new class extends Migration
             $table->date('hire_date');
             $table->string('employment_type')->default('full_time');
             $table->string('status')->default('active')->index();
-            $table->decimal('basic_salary', 12, 2)->default(0);
             $table->text('address')->nullable();
             $table->timestamps();
             $table->softDeletes();

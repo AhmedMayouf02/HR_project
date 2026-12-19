@@ -1,0 +1,3 @@
+# The code is mounted at runtime; the image only needs docker/.
+*
+!docker/

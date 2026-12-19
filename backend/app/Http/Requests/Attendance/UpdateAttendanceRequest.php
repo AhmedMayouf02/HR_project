@@ -3,17 +3,12 @@
 namespace App\Http\Requests\Attendance;
 
 use App\Enums\AttendanceStatus;
+use App\Http\Requests\ApiRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class UpdateAttendanceRequest extends FormRequest
+class UpdateAttendanceRequest extends ApiRequest
 {
-    public function authorize(): bool
-    {
-        return true;
-    }
-
     /**
      * @return array<string, ValidationRule|array<mixed>|string>
      */

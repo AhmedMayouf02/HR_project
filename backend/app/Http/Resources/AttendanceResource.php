@@ -4,10 +4,9 @@ namespace App\Http\Resources;
 
 use App\Models\Attendance;
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\JsonResource;
 
 /** @mixin Attendance */
-class AttendanceResource extends JsonResource
+class AttendanceResource extends ApiResource
 {
     /**
      * @return array<string, mixed>

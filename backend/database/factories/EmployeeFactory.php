@@ -32,7 +32,6 @@ class EmployeeFactory extends Factory
             'hire_date' => fake()->dateTimeBetween('-8 years', 'now'),
             'employment_type' => EmploymentType::FullTime,
             'status' => EmploymentStatus::Active,
-            'basic_salary' => fake()->numberBetween(5, 25) * 1000,
         ];
     }
 }

@@ -18,4 +18,4 @@ Rules:
 - Only send the employee fields a feature actually needs.
 - Which backend a feature uses:
   - general language tasks (summarise, draft, answer, extract) → external LLM API
-  - predictions from your own HR data (attrition, salary bands…) → `AiServiceClient`
+  - predictions from your own HR data (attendance anomalies…) → `AiServiceClient`

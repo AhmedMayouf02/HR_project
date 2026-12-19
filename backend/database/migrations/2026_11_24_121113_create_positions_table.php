@@ -13,8 +13,6 @@ return new class extends Migration
             $table->foreignId('department_id')->constrained()->cascadeOnDelete();
             $table->string('title');
             $table->text('description')->nullable();
-            $table->decimal('min_salary', 12, 2)->nullable();
-            $table->decimal('max_salary', 12, 2)->nullable();
             $table->timestamps();
         });
     }

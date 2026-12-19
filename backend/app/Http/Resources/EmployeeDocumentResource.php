@@ -4,10 +4,9 @@ namespace App\Http\Resources;
 
 use App\Models\EmployeeDocument;
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\JsonResource;
 
 /** @mixin EmployeeDocument */
-class EmployeeDocumentResource extends JsonResource
+class EmployeeDocumentResource extends ApiResource
 {
     /**
      * @return array<string, mixed>

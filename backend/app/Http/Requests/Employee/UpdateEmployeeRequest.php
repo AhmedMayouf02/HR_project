@@ -5,17 +5,12 @@ namespace App\Http\Requests\Employee;
 use App\Enums\EmploymentStatus;
 use App\Enums\EmploymentType;
 use App\Enums\Gender;
+use App\Http\Requests\ApiRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class UpdateEmployeeRequest extends FormRequest
+class UpdateEmployeeRequest extends ApiRequest
 {
-    public function authorize(): bool
-    {
-        return true;
-    }
-
     /**
      * @return array<string, ValidationRule|array<mixed>|string>
      */
@@ -37,7 +32,6 @@ class UpdateEmployeeRequest extends FormRequest
             'hire_date' => ['sometimes', 'required', 'date'],
             'employment_type' => ['sometimes', Rule::enum(EmploymentType::class)],
             'status' => ['sometimes', Rule::enum(EmploymentStatus::class)],
-            'basic_salary' => ['sometimes', 'required', 'numeric', 'min:0'],
             'address' => ['nullable', 'string'],
         ];
     }

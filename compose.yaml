@@ -1,0 +1,61 @@
+# Local development stack: MySQL 8.4, the Laravel API and the Python ai-service.
+#
+#   docker compose up --build
+#
+# API:        http://localhost:8000/api/v1/health
+# ai-service: http://localhost:8001/health
+# MySQL:      localhost:3306 (database hr, user hr, password secret)
+#
+# The passwords here are for local development only. Never reuse them on a server.
+
+services:
+  mysql:
+    image: mysql:8.4
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_DATABASE: hr
+      MYSQL_USER: hr
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: root
+      TZ: UTC
+    ports:
+      - "${DB_FORWARD_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uhr", "-psecret"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: ./backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: hr
+      DB_USERNAME: hr
+      DB_PASSWORD: secret
+      AI_SERVICE_URL: http://ai-service:8001
+      PHP_CLI_SERVER_WORKERS: 4
+    ports:
+      - "${APP_FORWARD_PORT:-8000}:8000"
+    volumes:
+      - ./backend:/var/www/html
+
+  ai-service:
+    build: ./ai-service
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001", "--reload"]
+    ports:
+      - "${AI_FORWARD_PORT:-8001}:8001"
+    volumes:
+      - ./ai-service:/app
+
+volumes:
+  mysql-data:

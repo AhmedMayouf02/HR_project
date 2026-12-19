@@ -16,10 +16,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(RolesAndPermissionsSeeder::class);
+
         $admin = User::factory()->create([
             'name' => 'HR Admin',
             'email' => 'admin@hr.test',
         ]);
+        $admin->assignRole('head_of_hr');
 
         foreach ([
             ['name' => 'Annual Leave', 'days_per_year' => 30, 'is_paid' => true],

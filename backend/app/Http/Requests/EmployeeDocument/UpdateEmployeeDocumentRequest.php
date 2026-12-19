@@ -3,17 +3,12 @@
 namespace App\Http\Requests\EmployeeDocument;
 
 use App\Enums\DocumentType;
+use App\Http\Requests\ApiRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class UpdateEmployeeDocumentRequest extends FormRequest
+class UpdateEmployeeDocumentRequest extends ApiRequest
 {
-    public function authorize(): bool
-    {
-        return true;
-    }
-
     /**
      * @return array<string, ValidationRule|array<mixed>|string>
      */
