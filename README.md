@@ -9,28 +9,26 @@ HR_Proj/
 └── frontend/       ← واجهة المستخدم (لم يُحدَّد الـ framework بعد)
 ```
 
-## التشغيل السريع (Docker)
+## التشغيل المحلي (Herd + XAMPP)
 
-يشغّل MySQL 8.4 والـ API والـ ai-service بأمر واحد:
+| الأداة | الغرض |
+|---|---|
+| [Laravel Herd](https://herd.laravel.com) | PHP 8.4 وComposer |
+| [XAMPP](https://www.apachefriends.org) | قاعدة البيانات فقط (MariaDB). لا نستخدم Apache ولا PHP الخاص به |
+| Python 3.12 | الـ ai-service داخل بيئة افتراضية (venv) |
 
-```bash
-docker compose up --build
-docker compose exec app php artisan db:seed
+1. شغّل **MySQL** من لوحة XAMPP، ثم افتح سطر أوامره (`mysql -u root`) ونفّذ:
+
+```sql
+CREATE DATABASE hr CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'hr'@'localhost' IDENTIFIED BY 'secret';
+CREATE USER 'hr'@'127.0.0.1' IDENTIFIED BY 'secret';
+GRANT ALL PRIVILEGES ON hr.* TO 'hr'@'localhost';
+GRANT ALL PRIVILEGES ON hr.* TO 'hr'@'127.0.0.1';
+FLUSH PRIVILEGES;
 ```
 
-| الخدمة | العنوان |
-|---|---|
-| الـ API | http://localhost:8000/api/v1/health |
-| ai-service | http://localhost:8001/health |
-| MySQL | `localhost:3306` (قاعدة `hr`، مستخدم `hr`، كلمة مرور `secret`، للتطوير فقط) |
-
-أول تشغيل يجهّز كل شيء تلقائياً: `composer install` و`.env` ومفتاح التطبيق والـ migrations.
-
-حساب تجريبي: `admin@hr.test` / `password` (دوره `head_of_hr`)
-
-### بدون Docker
-
-تحتاج PHP 8.3+ وMySQL شغّال (أو `docker compose up mysql` لتشغيل MySQL وحده):
+2. الـ API:
 
 ```bash
 cd backend
@@ -38,8 +36,22 @@ composer install
 cp .env.example .env
 php artisan key:generate
 php artisan migrate --seed
-php artisan serve
+php artisan serve          # http://localhost:8000/api/v1/health
 ```
+
+3. الـ ai-service:
+
+```bash
+cd ai-service
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app --port 8001 --reload   # http://localhost:8001/health
+```
+
+حساب تجريبي: `admin@hr.test` / `password` (دوره `head_of_hr`)
+
+قاعدة XAMPP هي MariaDB، وخادم الجهة MySQL 8.4، فاختبروا على MySQL قبل التسليم.
 
 ### الأدوار والصلاحيات
 

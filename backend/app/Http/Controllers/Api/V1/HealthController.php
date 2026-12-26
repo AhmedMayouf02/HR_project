@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Throwable;
 
 /**
- * Public status check for the frontend and for Docker.
+ * Public status check for the frontend.
  *
  * Returns 503 only when the database is down. The ai-service is reported but
  * optional: the rest of the system works without it.

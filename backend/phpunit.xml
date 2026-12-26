@@ -25,7 +25,7 @@
         <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="CACHE_STORE" value="array"/>
         <!-- Forced, and set in $_SERVER too, so tests never touch the MySQL database
-             that Docker points DB_CONNECTION at. -->
+             that the .env file points DB_CONNECTION at. -->
         <server name="DB_CONNECTION" value="sqlite" force="true"/>
         <server name="DB_DATABASE" value=":memory:" force="true"/>
         <env name="DB_CONNECTION" value="sqlite" force="true"/>
